@@ -96,26 +96,10 @@
 - 베스트 / 최신 댓글 조회 쿼리 성능 개선
 - 불필요한 Full Scan 제거
 
----
-
-### 4️⃣ HikariCP 커넥션 풀 성능 튜닝
-**문제**      
-- 메인 페이지 API 응답 시간 약 900ms 발생
-
-**해결**    
-- HikariCP 풀 설정 튜닝
-  - minimumIdle 증가    
-  - maximumPoolSize 조정    
-  - connectionTestQuery 설정    
-- DB 커넥션 초기화 최적화
-    
-**결과**    
-- 932ms → 293ms (약 68% 성능 개선)
-
----
+---   
+ 
 ## 🧠 핵심 성과
 - 동시성 문제 (구매 / 좋아요) DB 레벨에서 해결
-- API 응답 속도 3배 이상 개선 (HikariCP 튜닝)
 - SQL 인덱스 설계 경험 확보
 
 ---
