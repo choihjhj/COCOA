@@ -95,7 +95,13 @@ public class EpCommentServiceImpl implements EpCommentService {
 	@Transactional
 	public ResponseEntity<String> newComment(EpCommentDTO epcommnet, String userId) {
 		log.info("epcommnet : "+epcommnet+",userId : "+userId);
+		if (epcommnet.getCommentBody() == null || epcommnet.getCommentBody().trim().isEmpty()) {
+			return ResponseEntity
+					.badRequest()
+					.body("댓글 내용을 입력해 주세요.");
+		}
 
+		epcommnet.setCommentBody(epcommnet.getCommentBody().trim());
 		epcommnet.setUserId(userId);
 
 		//댓글 추가 로직

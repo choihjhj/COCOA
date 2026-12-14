@@ -66,8 +66,8 @@ public class EpCommentController {
 	@PostMapping("/like/{commentId}")
 	public @ResponseBody boolean likeComment(@PathVariable int commentId, HttpServletRequest request) {
 		log.info("like");
-		ToonUserDTO ToonUserDTO = sessionservice.getLoggedInUser(request);
-		return epcommentservice.likeComment(commentId, ToonUserDTO.getUserId());
+		String userId = validateLoggedInUser(request);
+		return epcommentservice.likeComment(commentId, userId);
 	}
 	
 	/*
@@ -78,8 +78,8 @@ public class EpCommentController {
 	@DeleteMapping("/removeLike/{commentId}")
 	public @ResponseBody boolean removeLike(@PathVariable int commentId, HttpServletRequest request) {
 		log.info("removeLike");
-	    ToonUserDTO ToonUserDTO = sessionservice.getLoggedInUser(request);
-	    return epcommentservice.dislikeComment(commentId, ToonUserDTO.getUserId());
+		String userId = validateLoggedInUser(request);
+	    return epcommentservice.dislikeComment(commentId, userId);
 	}
 
 	/*
