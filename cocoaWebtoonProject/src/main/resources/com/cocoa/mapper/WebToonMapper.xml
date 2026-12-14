@@ -17,7 +17,7 @@
 		WHERE dayofweek = #{dayOfWeek}
 	</select>
 	
-	<select id="getToonNameByToonId" parameterType="int" resultType="com.cocoa.domain.WebToonDTO">
+	<select id="getToonNameByToonId" parameterType="int" resultType="string">
 		SELECT toonname
 		FROM WebToon
 		WHERE toonid = #{toonId}
