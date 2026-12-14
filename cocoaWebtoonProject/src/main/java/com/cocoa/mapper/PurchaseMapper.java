@@ -14,5 +14,9 @@ public interface PurchaseMapper {
 //	public int checkIfEpisodePurchasedByUser(PurchaseDTO p); //구매 여부 확인
 	int decreaseCocoa(@Param("userId") String userId, @Param("price") int price);
 	public int insertPurchase(PurchaseDTO p);
+	boolean existsPurchase(
+	        @Param("userId") String userId,
+	        @Param("epId") int epId
+	    );
 //	public boolean updateCocoaBalanceAfterPurchase(@Param("p") PurchaseDTO p, @Param("price") int price);
 }

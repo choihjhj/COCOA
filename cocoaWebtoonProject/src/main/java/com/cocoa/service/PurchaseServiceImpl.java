@@ -38,28 +38,42 @@ public class PurchaseServiceImpl implements PurchaseService {
 	@Override
 	public int insertPurchase(String userId,int epId) {
 
-		int price = episodeMapper.selectPriceByEpId(epId);
+		// 1. 이미 구매한 에피소드인지 확인
+        if (purchaseMapper.existsPurchase(userId, epId)) {
+            log.info("이미 구매한 에피소드입니다.");
+            return 0;
+        }
+
+        // 2. 에피소드 가격 조회
+        Integer price = episodeMapper.selectPriceByEpId(epId);
+
+        if (price == null || price <= 0) {
+            log.info("존재하지 않거나 잘못된 에피소드 가격입니다.");
+            return 0;
+        }
+
+        // 3. 구매 DTO 생성
+        PurchaseDTO p = new PurchaseDTO();
+        p.setUserId(userId);
+        p.setEpId(epId);
+
+        // 4. 코코아 차감
+        int updated = purchaseMapper.decreaseCocoa(userId, price);
+
+        if (updated == 0) {
+            log.info("코코아 잔액이 부족합니다.");
+            return 0;
+        }
+
+        // 5. 구매 내역 INSERT
+        // INSERT 실패 시 예외 발생 → 전체 트랜잭션 롤백
+        purchaseMapper.insertPurchase(p);
+
+        log.info("에피소드 구매 성공 : "+userId+", "+ epId);
+
+        return 1;
 		
-		PurchaseDTO p = new PurchaseDTO();
-		p.setUserId(userId);
-		p.setEpId(epId);
 		
-		// 1. 먼저 돈 차감 
-	    int updated = purchaseMapper.decreaseCocoa(userId, price);
-
-	    if (updated == 0) {
-	        return 0; // 잔액 부족
-	    }
-
-	    try {
-	        // 2. 구매 insert
-	        purchaseMapper.insertPurchase(p);
-	        return 1;
-
-	    } catch (DuplicateKeyException e) {
-	        // 이미 구매 → rollback 발생 (자동으로 돈도 복구)
-	        throw e;
-	    }
 		
 		
 	}

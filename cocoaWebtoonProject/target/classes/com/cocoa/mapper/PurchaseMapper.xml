@@ -4,6 +4,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
 <mapper namespace="com.cocoa.mapper.PurchaseMapper">
 
+	<!-- 구매한 에피소드 목록 -->
 	<select id="getPurchasedEpisodesByUserId" resultType="com.cocoa.domain.PurchaseVO">
 		select p.epid, e.toonid, e.epnumber
 		from purchase p 
@@ -14,12 +15,14 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 	</select>
 
 
+	<!-- 구매한 에피소드 ID 목록 -->
 	<select id="getPurchasedEpisodeIdsByUserId" resultType="java.lang.Integer">
 	<![CDATA[
    	 select epid from purchase where userid = #{userid}
 	]]>
 	</select>
 	
+	<!-- 코코아 차감 -->
 	<update id="decreaseCocoa">
     	UPDATE toonuser
     	SET cocoa = cocoa - #{price}
@@ -27,7 +30,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
       	AND cocoa >= #{price}
 	</update>
 	
-
+	<!-- 구매 내역 저장 -->
 	<insert id="insertPurchase">		
 		<![CDATA[
 				INSERT INTO purchase (purchaseid, userid, epid,PURCHASEDATE )
@@ -35,7 +38,21 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 		]]>
 	</insert>
 
-	<update id="updateCocoaBalanceAfterPurchase">
+	
+	<!-- 이미 구매한 에피소드인지 확인 -->
+    <select id="existsPurchase" resultType="boolean">
+
+        SELECT CASE
+            WHEN COUNT(*) > 0 THEN 1
+            ELSE 0
+        END
+        FROM purchase
+        WHERE userid = #{userId}
+          AND epid = #{epId}
+
+    </select>
+    
+    <update id="updateCocoaBalanceAfterPurchase">
 	<![CDATA[
 		UPDATE 
 				toonuser
