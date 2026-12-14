@@ -7,9 +7,11 @@
 	
 	<select id="selectBySearchBox" parameterType="string" resultType="com.cocoa.domain.WebToonDTO">
 		SELECT *
-        FROM WEBTOON
-        WHERE INSTR(toonname, #{keyword}) > 0 
-      	OR INSTR(author, #{keyword}) > 0
+    	FROM WEBTOON
+    	WHERE REPLACE(TOONNAME, ' ', '')
+          LIKE '%' || REPLACE(#{keyword}, ' ', '') || '%'
+       	OR REPLACE(AUTHOR, ' ', '')
+          LIKE '%' || REPLACE(#{keyword}, ' ', '') || '%'
 	</select>
 	
 </mapper>

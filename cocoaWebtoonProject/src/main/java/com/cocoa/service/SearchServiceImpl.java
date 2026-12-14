@@ -12,20 +12,24 @@ import lombok.extern.log4j.Log4j;
 @RequiredArgsConstructor
 public class SearchServiceImpl implements SearchService{
 	private final SearchMapper mapper;
-	
+
 	@Override
 	@Transactional(readOnly = true)
 	public List<WebToonDTO> search(String searchBox){
-		
-		// 양쪽 끝의 공백 제거
-        String trimmedKeyword = searchBox.trim();
-        log.info("searchService trimmedKeyword : '"+trimmedKeyword+"'");
-        
-        if (trimmedKeyword != null && !trimmedKeyword.isEmpty()) {
-            return mapper.selectBySearchBox(trimmedKeyword); 
-        }
- 
-        return List.of(); // 빈 리스트 반환
+
+
+		// 검색어가 null이거나 공백만 입력된 경우
+		if (searchBox == null || searchBox.isBlank()) {
+			return List.of();
+		}
+
+		// 검색어 앞뒤 공백 제거
+		String trimmedKeyword = searchBox.trim();
+
+		log.info("검색어 : '"+trimmedKeyword+"'");
+
+		// 검색 결과 반환
+		return mapper.selectBySearchBox(trimmedKeyword);
 
 	}
 
